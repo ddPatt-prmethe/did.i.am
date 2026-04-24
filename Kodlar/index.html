@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anilar</title>
+  <style>
+    :root {
+      --bg-1: #0d1226;
+      --bg-2: #2a1f3f;
+      --accent: #ffd166;
+      --card: rgba(255, 255, 255, 0.1);
+      --text: #f7f7f7;
+      --muted: rgba(255, 255, 255, 0.75);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1200px 600px at 10% 10%, #4c2b62 0%, transparent 55%),
+        radial-gradient(1000px 500px at 90% 90%, #1d3e61 0%, transparent 55%),
+        linear-gradient(140deg, var(--bg-1), var(--bg-2));
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+
+    .app {
+      width: min(980px, 100%);
+      display: grid;
+      gap: 16px;
+      grid-template-columns: 1fr;
+    }
+
+    .header {
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      padding: 14px 16px;
+      backdrop-filter: blur(6px);
+      text-align: center;
+    }
+
+    .title {
+      margin: 0;
+      font-size: clamp(1.2rem, 2.6vw, 2rem);
+      letter-spacing: 0.3px;
+    }
+
+    .subtitle {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .viewer {
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      overflow: hidden;
+      backdrop-filter: blur(6px);
+    }
+
+    .photo-wrap {
+      aspect-ratio: 16 / 10;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.2);
+      display: grid;
+      place-items: center;
+    }
+
+    .photo {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      background: rgba(0, 0, 0, 0.35);
+    }
+
+    .caption {
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    button {
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 11px 10px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: transform 0.12s ease, background 0.2s ease;
+    }
+
+    button:hover { background: rgba(255, 255, 255, 0.18); }
+    button:active { transform: scale(0.98); }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .badge {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    @media (max-width: 720px) {
+      .controls {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .photo-wrap {
+        aspect-ratio: 4 / 5;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <section class="header">
+      <h1 class="title">Fotoğraf ve Müzik Albümü</h1>
+      <p class="subtitle">GitHub ve Netlify için tek dosyalı, deploy-ready sürüm</p>
+    </section>
+
+    <section class="viewer">
+      <div class="photo-wrap">
+        <img id="photo" class="photo" alt="Albüm fotoğrafı" src="">
+      </div>
+      <div class="caption">
+        <span id="fileName">-</span>
+        <span id="counter">0 / 0</span>
+      </div>
+    </section>
+
+    <section class="controls">
+      <button id="prevBtn" type="button">Geri</button>
+      <button id="playBtn" type="button">Oynat</button>
+      <button id="nextBtn" type="button">Ileri</button>
+      <button id="musicBtn" type="button">Muzigi Ac</button>
+    </section>
+
+    <p class="footer">
+      Müzik dosyası: <span class="badge">music.mp3.mp3</span>
+    </p>
+  </main>
+
+  <audio id="music" src="music.mp3.mp3" loop preload="auto"></audio>
+
+  <script>
+    const photos = [
+      "img1.jpg.jpg",
+      "img2.jpg.jpg",
+      "img3.jpg.jpg",
+      "img4.jpg.jpg",
+      "img5.jpg.jpeg",
+      "img6.jpg.jpg",
+      "img7.jpg.jpeg",
+      "img8.jpg.jpeg",
+      "img9.jpg.jpeg",
+      "img10.jpg.jpeg",
+      "img11.jpg.jpeg",
+      "img12.jpg.jpeg",
+      "img13.jpg.jpeg",
+      "img14.jpg.jpeg",
+      "img15.jpg.jpeg",
+      "img16.jpg.jpeg",
+      "img17.jpg.jpeg",
+      "img18.jpg.jpeg",
+      "img19.jpg.jpeg",
+      "img20.jpg.jpeg",
+      "img21.jpg.jpeg",
+      "img22.jpg.jpeg",
+      "img23.jpg.jpeg",
+      "img24.jpg.jpeg",
+      "img25.jpg.jpeg",
+      "img26.jpg.jpeg",
+      "img27.jpg.jpeg",
+      "img28.jpg.jpeg",
+      "img29.jpg.jpeg",
+      "img30.jpg.jpeg"
+    ];
+
+    const image = document.getElementById("photo");
+    const fileName = document.getElementById("fileName");
+    const counter = document.getElementById("counter");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const playBtn = document.getElementById("playBtn");
+    const musicBtn = document.getElementById("musicBtn");
+    const music = document.getElementById("music");
+
+    let index = 0;
+    let autoplay = false;
+    let timer = null;
+
+    function render() {
+      image.src = photos[index];
+      fileName.textContent = photos[index];
+      counter.textContent = (index + 1) + " / " + photos.length;
+    }
+
+    function next() {
+      index = (index + 1) % photos.length;
+      render();
+    }
+
+    function prev() {
+      index = (index - 1 + photos.length) % photos.length;
+      render();
+    }
+
+    function startAuto() {
+      stopAuto();
+      timer = setInterval(next, 2500);
+    }
+
+    function stopAuto() {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+    }
+
+    function toggleAuto() {
+      autoplay = !autoplay;
+      playBtn.textContent = autoplay ? "Duraklat" : "Oynat";
+      if (autoplay) startAuto();
+      else stopAuto();
+    }
+
+    async function toggleMusic() {
+      if (music.paused) {
+        try {
+          await music.play();
+          musicBtn.textContent = "Muzigi Kapat";
+        } catch (_) {
+          musicBtn.textContent = "Tarayici izni gerekli";
+        }
+      } else {
+        music.pause();
+        musicBtn.textContent = "Muzigi Ac";
+      }
+    }
+
+    prevBtn.addEventListener("click", prev);
+    nextBtn.addEventListener("click", next);
+    playBtn.addEventListener("click", toggleAuto);
+    musicBtn.addEventListener("click", toggleMusic);
+    image.addEventListener("click", next);
+
+    render();
+  </script>
+</body>
+</html>
